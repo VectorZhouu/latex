@@ -1,0 +1,366 @@
+% 使用 ctexbook 文档类，它为中文排版优化，并自动配置了 XeLaTeX 所需的字体和中文支持。
+\documentclass{ctexbook}
+
+% 引入常用宏包
+\usepackage{amsmath}    % 高级数学公式
+\usepackage{amssymb}    % 数学符号
+\usepackage{graphicx}   % 插入图片
+\usepackage{listings}   % 插入代码（Python）
+\usepackage{geometry}   % 设置页边距
+\usepackage{float}      % 强制图片位置
+\usepackage{xcolor}     % 颜色支持
+
+% 设置页边距
+\geometry{a4paper, margin=1in}
+
+% ----------------- 文档信息 -----------------
+\title{\textbf{高中应知应会}}
+\author{姓名：\qquad\qquad\qquad 班级：}
+\date{编写于 2025.10.25}
+
+% ----------------- 封面与前言 -----------------
+\begin{document}
+
+\maketitle
+
+\chapter*{前言}
+这本书本来早在我高一的时候，也就是 2024 到 2025 年早就计划好了的，但是因为我个人原因有一点懒，所以这本书在一年前构思，于今年 2025.10.25 起开始编写，开始我想着做应知应会的目的就是把我的最重要笔记记在电子设备上面（因为不容易丢），纸质的笔记太容易丢了，而且不好再次分类和整理。
+
+高一的时候就发现生物怎么会这么难，好多易错的东西我都记在书本封面那里，所以成为了我写这本应知应会的素材来源（应知应会里面大多数知识都在网上查了一遍，但是还是有一些问题）。在写生物一章的时候我问 ChatGPT 脂肪算不算生物大分子，他说算，可是我记得是不算，最后在网上查了一下，脂质，脂肪一般是不看做生物大分子的。我又问 ChatGPT 三大营养物质的转化，他说有限制，但是我在知乎上面找到了一篇文章，和 GPT 意见不合，所以在三大营养物质的转化上面，我选择了知友的答案，但是因为他只有图，而我不想把那个图放上来（太幼稚了而且色彩太鲜艳了），所以我就自己画了一个图放上去，内容是一样的。
+
+化学其实和生物差不多，上了高中之后化学和生物要记得东西太多了，而且很容易记混，物理的话一般的模型我一般不会放在这本书上，我放的物理模型都是我不熟悉的或者是我错过的，难易程度不定。
+
+数学一章因为我有自己的笔记本，所以基础的笔记我都记在我的笔记本上了，但是拓展内容（都高考有利）的知识我会放在这本书上，比如行列式，洛必达法则，泰勒级数（展开），极坐标等，但是我放在这本书上面的内容都是\textbf{超前的基础内容}，要是我把行列式的定义式放这里的话，$n$阶行列式的数据与项数非常多比如这是一个$n$阶行列式的数据 $a_{11}a_{12}\dots a_{1n}a_{21}a_{22}\dots a_{2n}\dots\dots a_{n1}a_{n2}\dots a_{nn}$，它的计算方法（其实很多都可以用行列式的性质以及行列式展开来计算，很少用定义式算）：
+\[
+\det(A) = \begin{vmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{n1} & \cdots & a_{nn} \end{vmatrix} = \sum_{p_1 p_2 \dots p_n} (-1)^{N(p)} a_{1 p_1} a_{2 p_2} \cdots a_{n p_n}
+\]
+那还要从逆序数讲起，但是这些对我们解题没有太大帮助，有兴趣的可以自己买相应的书籍学习，我做这本书的目的也只是为了高考，很少为自身发展的。
+
+本书没有语文章节，语文可以直接看朝花夕拾计划里面的实词成语和意向，所以本书不会提及语文相关的知识。
+
+% ----------------- 数学 -----------------
+\chapter{数学}
+第一章数学主要以技巧为主，有高中没学但是小题可以用的方法以及拓展知识
+
+\section{行列式在高中的应用}
+本节不写关于高阶行列式的内容，而是注重于二阶行列式，三阶行列式的意义
+\begin{align*}
+\det(a) &= a \\
+\begin{vmatrix} a & b \\ c & d \end{vmatrix} &= ad - bc
+\end{align*}
+以上为一阶行列式以及二阶行列式的计算方法，而一阶行列式不是绝对值，容易和高中的绝对值混淆，所以一阶行列式基本不用，而二阶行列式的用处比较大，能够解出二元一次方程组的实数根，判断二元二次方程组是否有效（无解或无穷多组解）。
+对于这样一个二元二次方程组：
+\[
+\begin{cases} a_1 x + b_1 y = c_1 \\ a_2 x + b_2 y = c_2 \end{cases}
+\]
+如果存在唯一一组解，那么很容易观察出他的解。我们设行列式 $D = \begin{vmatrix} a_1 & b_1 \\ a_2 & b_2 \end{vmatrix}$。
+根据克拉默法则（Cramer's Rule），解为：
+\[
+x = \frac{D_x}{D}, \quad y = \frac{D_y}{D}
+\]
+其中 $D_x = \begin{vmatrix} c_1 & b_1 \\ c_2 & b_2 \end{vmatrix} = c_1 b_2 - b_1 c_2$， $D_y = \begin{vmatrix} a_1 & c_1 \\ a_2 & c_2 \end{vmatrix} = a_1 c_2 - a_2 c_1$。
+如果这个方程有唯一的解，则分母 $D \neq 0$。如果分母 $D=0$ 则方程有无穷多组解或者无解，如以下方程组：
+\[
+\begin{cases} 2x + 3y = 7 \\ 4x + 6y = 14 \end{cases}
+\]
+这个方程组其实两个方程是等效的，所以它就表示一条直线上面的所有点（无穷多组解）。
+\[
+\begin{cases} 2x + 3y = 7 \\ 4x + 6y = 9 \end{cases}
+\]
+再看这个方程组，它是无解的。还可以用直线来理解，如果两条直线平行且不重合，则方程组无解；如果有交点，则有唯一一组解；如果两条直线重合，则有无穷多组解。
+
+接着来看三阶行列式。
+
+\section{极坐标表示}
+极坐标表示在超级老教材中有提到，但是新教材删了，但是是一种比较好用的方法，首先了解一些基本的概念：
+\begin{itemize}
+    \item \textbf{极点}（原点）：极坐标系的原点通常称为\textbf{极点}（也叫极原点），它对应于笛卡尔坐标系中的 $(0, 0)$ 点。
+    \item \textbf{极轴}（极坐标轴）：极坐标系中的\textbf{极轴}是与笛卡尔坐标系中的 $x$ 轴重合的水平直线，通常从极点出发。
+    \item \textbf{极径}（$r$）：极径是从极点到某一点的距离，表示该点相对于极点的“远近”。它是一个非负数（$r \ge 0$），如果 $r$ 为正，表示点在极轴的同方向上；如果 $r$ 为负，表示点在极轴的反方向上，有的地方 $r$ 也可以写成 $\rho$。
+    \item \textbf{极角}（$\theta$）：极角是从极轴开始到该点的直线与极轴之间的夹角，通常用 $\theta$ 表示，单位是弧度或者度数。角度是从极轴正方向顺时针或逆时针量度的。常见的角度范围是 $0 \le \theta < 2\pi$ ($0^\circ \le \theta < 360^\circ$）
+\end{itemize}
+极坐标一般表示为 $P(r,\theta)$ 或 $P(\rho,\theta)$。
+
+\begin{figure}[H]
+    \centering
+    % 占位符：请将图片保存为 polar_coords.png 并放在与 .tex 文件同级目录下
+    \includegraphics[width=0.8\textwidth]{polar_coords.png}
+    \caption{极坐标与笛卡尔坐标的转换示意图}
+\end{figure}
+
+\subsection*{极坐标到笛卡尔坐标（最常使用的坐标系）的转换：}
+\[
+\begin{cases} x = r \cdot \cos\theta \\ y = r \cdot \sin\theta \end{cases}
+\]
+\subsection*{笛卡尔坐标到极坐标的转换：}
+\[
+\begin{cases} r = \sqrt{x^2 + y^2} \\ \theta = \arctan\left(\frac{y}{x}\right) \quad \text{（注意：需根据象限调整} \theta \text{的值）} \end{cases}
+\]
+比如一个圆心为原点圆的方程（笛卡尔坐标系）
+\[
+x^2 + y^2 = a^2, \quad a > 0
+\]
+很容易得到它的极坐标方程 $r = a$。
+
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \quad a,b > 0
+\]
+它的极坐标方程较为复杂，可以表示为：
+\[
+r^2 (\frac{\cos^2\theta}{a^2} + \frac{\sin^2\theta}{b^2}) = 1
+\]
+
+\subsection*{极坐标的应用：}
+（成都七中•多选11）玫瑰线以优雅之姿蜿蜒于平面，其花瓣般的曲线如诗如画，每一道弧度都流淌着属于数学的浪漫，某种玫瑰曲线的方程 $(x^2+y^2)^2 = ax(x^2-3y^2), a \ne 0$，下列关于该玫瑰曲线的说法正确的是（      ）
+A. 当 $a=1$ 时, 若 $P(x, y)$ 在玫瑰线上, 则关于 $y$ 轴对称点也在该玫瑰线上
+B. 当 $a=-2$ 时, 玫瑰线上的点距坐标原点最远距离为 $2\sqrt{2}$
+C. 当 $a=2$ 时, 过原点且与玫瑰线仅有一个交点的直线方程为: $y=\pm\frac{\sqrt{3}}{3}x$
+D. 将该玫瑰线顺时针旋转 $\frac{\pi}{3}$, 新的曲线方程为 $(x^2+y^2)^2 = -ax(x^2-3y^2)$
+
+\section{泰勒多项式}
+泰勒多项式一般考试考的都是新定义，但是如果正确理解泰勒多项式，则可以更快解决题目。首先泰勒级数是用无限项来表示一个函数，而泰勒展开式是对函数在某一点附近的近似表示，通常是有限项的式子，泰勒多项式就是一个这样的一个多项式式子。
+
+如果有一个函数 $f(x)$（在 $0$ 有足够阶数的导数，一般高中大多的函数都满足），我们设另一个函数为 $g(x) = c_0 + c_1 x + c_2 x^2 + \dots + c_n x^n$。我们要让这两个函数在 $0$ 处性质相似，就是让这两个函数在 $0$ 处的函数值，一阶导函数，二阶导函数，三阶导函数，$n$ 阶导函数相等，所以很容易可以列出：
+\begin{align*}
+g(0) = f(0) &= c_0 = 0!c_0, \\
+g'(0) = f'(0) &= 1 \times c_1 = 1!c_1, \\
+g''(0) = f''(0) &= 1 \times 2 \times c_2 = 2!c_2, \\
+g'''(0) = f'''(0) &= 1 \times 2 \times 3 c_3 = 3!c_3, \\
+g^{(n)}(0) = f^{(n)}(0) &= 1 \times 2 \times \dots \times n c_n = n!c_n
+\end{align*}
+解得 $c_i = \frac{f^{(i)}(0)}{i!}$，所以 $g(x)$ 的表达式为：
+\[
+g(x) = \sum_{i=0}^n \frac{f^{(i)}(0)}{i!} x^i
+\]
+通过一番计算我们的确算出了 $g(x)$ 的具体函数，它在 $0$ 处与 $f(x)$ 具有相似的性质，$n$ 越大，它们越相似，而它们的差值就叫做误差项，常见的误差项形式是拉格朗日型余项，常可以这样表示（如果是按 $0$ 处展开则 $a$ 等于 $0$）：
+\[
+f(x) = T_n(x) + R_n(x)
+\]
+其中 $R_n(x) = f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} (x - a)^{n+1}$。
+
+不过我们在 $n$ 很大的时候，已经很接近原函数，估算就不用考虑这个余项。那如果 $n$ 变为正无穷呢？并且我们知道有一个特殊的函数他的导数等于他自己！它的 $n$ 阶导也等于他自己，然后再化为泰勒级数（无穷多项的形式），就会变得超级美丽：
+\[
+e^x = \sum_{n=0}^{\infty} \frac{1}{n!} x^n = 1 + x + \frac{1}{2!}x^2 + \cdots
+\]
+那么泰勒多项式或者泰勒公式除了新定义之外，它还可以用来估算函数值。
+
+\begin{figure}[H]
+    \centering
+    % 占位符：请将图片保存为 taylor_graph.png 并放在与 .tex 文件同级目录下
+    \includegraphics[width=0.8\textwidth]{taylor_graph.png}
+    \caption{函数 $f(x)=e^x$ (蓝) 与 $g(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}$ (红) 的图像}
+\end{figure}
+
+从图像可以看出，其实是这两个函数在 $x=0$ 非常相似, 因为第二个函数就是第一个函数的多项式展开的前面几项，也就是说 $x$ 越接近 $0$，这两个函数值越接近，而对于我们来说写到 $x$ 的四次方时，精确度就已经很高了，高考中某些比大小的小题目可以直接使用，常见的在 $0$ 处展开的公式（麦克劳林公式，就是泰勒公式在 $0$ 处展开的特殊形式）：
+
+\textbf{注意：只有在 $x$ 非常接近 $0$ 时以下公式的精确度才能体现， $x$ 越接近 $0$，精确度越大。}
+\begin{align*}
+e^x &\approx 1+x+\frac{x^2}{2}+\frac{x^3}{6} \\
+\ln(1+x) &\approx x-\frac{x^2}{2}+\frac{x^3}{3} \\
+\sqrt{1+x} &\approx 1+\frac{1}{2}x-\frac{1}{8}x^2+\frac{1}{16}x^3 \\
+\sin x &\approx x-\frac{1}{6}x^3+\frac{1}{120}x^5 \\
+\cos x &\approx 1-\frac{1}{2}x^2+\frac{1}{24}x^4 \\
+\tan x &\approx x+\frac{x^3}{3}+\frac{2x^5}{15}
+\end{align*}
+
+上表是常见的麦克劳林公式，不记的话也可以直接推，而且你想要算几项就算几项，只要理解了根本原理就行了，2021年全国乙卷考核了与下题类似的比大小题目，都可以通过直接计算算估值得出正确答案，而且这种题目都是小题，有的还会让你构造新的函数（目的是让 $x$ 趋近于 $0$），接下来我们看一道高中比大小的题目。
+
+\textbf{已知 $a=\frac{31}{32}, b=\cos\frac{1}{4}, c=4\sin\frac{1}{4}$，则（）（比大小）}
+
+\textbf{解析：}
+已知通过麦克劳林公式可得
+\[
+b = \cos\frac{1}{4} \approx 1 - \frac{1}{2}\times\left(\frac{1}{4}\right)^2 + \frac{1}{24}\times\left(\frac{1}{4}\right)^4 = 1 - \frac{1}{32} + \frac{1}{6144} = \frac{31}{32} + \frac{1}{6144} = a + \lambda
+\]
+其中 $\lambda$ 为一个特别小的正数 $\frac{1}{6144}$，所以 $b > a$。
+我们可以同样表示出
+\[
+c = 4\sin\frac{1}{4} \approx 4\left[\frac{1}{4} - \frac{1}{6}\times\left(\frac{1}{4}\right)^3\right] = 1 - \frac{4}{6}\times\frac{1}{64} = 1 - \frac{1}{96} = \frac{95}{96}
+\]
+因为 $\frac{95}{96} = 1 - \frac{1}{96}$，而 $\frac{31}{32} = 1 - \frac{1}{32}$，且 $\frac{1}{96} < \frac{1}{32}$，所以 $c > a$。
+$\frac{95}{96} = 0.98958\dots$， $\frac{31}{32} \approx 0.96875$。
+$b$ 比 $a$ 略大。
+我们最后直接写出来了答案就是 $c > b > a$。
+
+% ----------------- 生物 -----------------
+\chapter{生物}
+本章生物主要以基础巩固以及易错点为主，基本没有拔高内容，全部来自于高中的生物笔记。
+
+\section{必修一}
+\begin{enumerate}
+    \item 细胞膜的功能p40： a. 将细胞与外界环境分隔开； b. 控制物质进出细胞； c. 进行细胞间信息交流。
+    \item 细胞膜的功能特点：具有\textbf{选择透过性}；细胞膜的结构特点：\textbf{流动性}。
+    \item 必背语句：p5：动植物（病毒无细胞结构）以\textbf{细胞代谢为基础}的各种生理活动，以\textbf{细胞增殖、分化为基础}的生长发育，以\textbf{细胞内基因的传递和变化为基础}的遗传和变异。
+    \item 病毒的分类：
+    \begin{itemize}
+        \item 按宿主分类：
+        \begin{itemize}
+            \item 动物病毒：天花病毒，肝炎病毒
+            \item 植物病毒：烟草花叶病毒
+            \item 细菌病毒：噬菌体
+        \end{itemize}
+        \item 按核酸种类：
+        \begin{itemize}
+            \item RNA 病毒：SARS 病毒（非典），流感病毒，新冠病毒，烟草花叶病毒，HIV，埃博拉病毒
+            \item DNA 病毒：天花病毒，噬菌体（有一些也是 RNA），乙肝病毒
+            \item 特殊病毒：朊病毒（无 RNA 与 DNA）
+        \end{itemize}
+    \end{itemize}
+    \item 朊病毒只有蛋白质，无 DNA 或 RNA。
+    \item 个体 $\to$ 种群 $\to$ 群落 $\to$ 生态系统 $\to$ 生物圈
+    \item \textbf{低倍镜：} 取镜 $\to$ 安放 $\to$ 对光 $\to$ 压片 $\to$ 低倍镜观察
+    \item \textbf{高倍镜：} 找（低倍找）$\to$ 移（移中央）$\to$ 转（转换器：换高倍镜）$\to$ 调（调节细准焦螺旋直至物像清晰；调节凹面镜，调节光圈大小）
+    \item \textbf{营养方式：}
+    \begin{table}[H]
+        \centering
+        \caption{自养生物与异养生物特点对比}
+        \begin{tabular}{|c|c|c|}
+            \hline
+            \textbf{特点} & \textbf{自养生物 (Autotrophs)} & \textbf{异养生物 (Heterotrophs)} \\
+            \hline
+            \textbf{能量来源} & 通过\textbf{光合作用}或\textbf{化学合成}获得能量 & 通过摄食其他生物（植物或动物）获取能量 \\
+            \hline
+            \textbf{碳源} & 以\textbf{二氧化碳}为碳源 & 依赖其他有机物质作为碳源 \\
+            \hline
+            \textbf{例子} & 绿色植物、藻类、部分细菌（如硝化细菌），蓝细菌 & 动物、真菌、部分细菌（如分解者细菌） \\
+            \hline
+            \textbf{食物链中的位置} & 食物链的\textbf{生产者}，通过光合作用或化学合成生成有机物 & 食物链的\textbf{消费者}，必须依赖其他生物的有机物获取营养 \\
+            \hline
+        \end{tabular}
+    \end{table}
+    \item 细胞膜更新以及囊泡运输的条件：生物膜具有一定的\textbf{流动性}（磷脂分子以及大多数蛋白质可以运动，流动镶嵌模型）。
+    \item \textbf{辛格和尼科尔森}提出细胞膜的\textbf{流动镶嵌模型}。
+    \item 细胞膜主要是由\textbf{磷脂分子和蛋白质分子}构成的，\textbf{磷脂双分子层}是膜的基本支架。
+    \item 细胞膜外表面的糖类与蛋白质分子结合形成糖蛋白，外表面的糖类与脂质结合形成糖脂，糖蛋白和糖脂这些糖类分子叫做\textbf{糖被}（糖被与\textbf{细胞表面的识别，细胞间信息传递}等功能有密切关系）。
+    \item 如果看到有 S 元素，可以猜测其为\textbf{蛋白质}，S 为\textbf{蛋白质}的\textbf{特征元素}（但是不是所有蛋白质都有 S 元素）。
+    \item 盐无能量的理解（ChatGPT）：无机物不直接提供能量，有机物提供能量（水不能提供能量）。
+    \item \textbf{双缩脲试剂}，\textbf{尿嘧啶}，注意字，\textbf{双缩脲试剂}不等于双缩脲，\textbf{双缩脲试剂}只能检测\textbf{至少有三个肽键及以上的蛋白质}。
+    \item 病毒（无拟核，无细胞核）：模版：自带的 RNA 或 DNA（病毒只有一种核酸，要么是 RNA，要么是 DNA，特殊的朊病毒都没有，朊病毒只有蛋白质），原料，酶，场地来自于宿主细胞。
+    \item \textbf{常见的小分子营养物质：}
+    \begin{itemize}
+        \item 葡萄糖（Glucose）：主要的能量来源，尤其是对动物细胞和植物细胞的能量供应。
+        \item 脂肪酸（Fatty Acids）：脂肪的基本单位，能量储存物质。
+        \item 氨基酸（Amino Acids）：蛋白质的基本组成单位，部分氨基酸还参与能量代谢。
+        \item 核苷酸（Nucleotides）：构成 DNA 和 RNA 的单位，部分核苷酸（如 ATP）也用于能量传递。
+        \item 维生素（Vitamins）：如维生素 C、B 族维生素等，通常参与酶的催化作用，是许多生化反应的辅酶。
+        \item 无机盐（Inorganic Salts）：例如钠（$\text{Na}^+$）、钾（$\text{K}^+$）、钙（$\text{Ca}^{2+}$）等，帮助维持细胞内外的离子平衡，支持神经传导等。
+    \end{itemize}
+    \item \textbf{常见的大分子营养物质：}
+    \begin{itemize}
+        \item 蛋白质（Proteins）：由氨基酸通过肽键连接而成，具有复杂的三维结构。它们是细胞结构的主要组成部分，也是催化各种生化反应的酶。例如，\textbf{酶}（如淀粉酶、ATP 合成酶）在细胞代谢中发挥催化作用；\textbf{抗体}（如免疫球蛋白）作为免疫系统的一部分，用于识别和中和外来物质（如细菌和病毒）。
+        \item 多糖（Polysaccharides）：由多个单糖分子（如葡萄糖）通过糖苷键连接而成。它们通常是\textbf{能量储存}物质，或者提供细胞结构支持。例如，\textbf{糖原}（动物细胞中的储能形式）和\textbf{淀粉}（植物中的储能形式）；\textbf{纤维素}，植物细胞壁的主要组成成分，提供结构支持。
+        \item 核酸（Nucleic Acids）：如 $\text{DNA}$（脱氧核糖核酸）和 $\text{RNA}$（核糖核酸），由核苷酸组成，是遗传信息的载体。\textbf{DNA} 储存遗传信息，控制蛋白质合成的指令；\textbf{RNA} 在蛋白质合成过程中扮演重要角色，特别是 $\text{mRNA}$（信使 RNA）、$\text{tRNA}$（转运 RNA）和 $\text{rRNA}$（核糖体 RNA）。
+    \end{itemize}
+    \item \textbf{脂质（脂肪）}通常被认为\textbf{不是生物大分子}，脂质分为\textbf{脂肪，固醇}（有胆固醇，性激素，维生素 D 等），\textbf{磷脂}（有 P 甚至 N）。
+    \item \textbf{三大有机物（糖类，蛋白质，脂肪）可以互相转化}：（图示内容，此处省略图形绘制）
+    \item \textbf{干扰素：} 干扰\textbf{病毒}（寄生生活）在细胞内的复制，是由\textbf{哺乳动物细胞}在受到病毒感染后分泌的蛋白质。它们通常在免疫反应过程中由细胞产生，属于自然免疫系统的组成部分。
+    \item \textbf{抗生素：} 能抑制或杀死\textbf{细菌}的化学物质，它们通常由\textbf{微生物}（如细菌、真菌等）自然产生，也可以通过人工合成或半合成得到。
+    \item \textbf{常见放射性元素：} $\text{}^{14}\text{C}, \text{}^3\text{H}, \text{}^{60}\text{Co}, \text{}^{131}\text{I}, \text{}^{235}\text{U}, \text{}^{133}\text{Ba}, \text{}^{36}\text{Cl}$
+    \item \textbf{常见无放射性元素：} $\text{}^{18}\text{O}, \text{}^{15}\text{N}, \text{}^{14}\text{N}, \text{}^{16}\text{O}, \text{}^{17}\text{O}, \text{}^{28}\text{Si}$
+    \item $n$ 个氨基酸：$n$ 肽
+    \item 人体 95\% 能量来自于\textbf{有氧呼吸}。
+    \item 人体中最多的有机化合物：\textbf{蛋白质}；人体最多的无机化合物：\textbf{水}。
+    \item 葡萄糖，里糖，半乳糖的分子式都是 $\text{C}_6\text{H}_{12}\text{O}_6$。
+    \item 不是所有的多糖都是由葡萄糖构成的，如：\textbf{几丁质}（$\text{N}$-\textbf{乙酰氨基葡萄糖}（乙酰葡萄胺）构成，可以构成\textbf{甲壳类动物的外骨骼}，是\textbf{真菌细胞壁的主要成分}）；\textbf{果胶}（半乳糖醛酸和其他糖类构成）；\textbf{角叉菜胶}（\textbf{半乳糖}和 $3,6$-\textbf{无水半乳糖}构成）；\textbf{壳聚糖}；\textbf{透明质酸}等。
+    \item \textbf{斐林试剂}的使用一定要\textbf{加热}才会有现象；斐林试剂的叫做甲乙液；双缩脲试剂的叫做 $\text{A}\text{B}$ 液。
+    \item 植物干重氧含量高：糖类多。元素排序：\textbf{鲜重元素占比为 $\text{O}>\text{C}>\text{H}>\text{N}$}（水多总 $\text{O}$ 比总 $\text{C}$ 重，$\text{H}$ 多但是 $m$ 小），\textbf{干重为 $\text{C}>\text{O}>\text{N}>\text{H}$}（水没了 $\text{O}$ 少了但还比 $\text{N}$ 重，而 $\text{H}$ 就变得超级小了）。
+    \item $\text{DNA}$ 彻底水解得到 $\text{6}$ 种小分子物质（磷酸，五碳糖，四种碱基），$\text{5}$ 种小分子有机物（注意\textbf{磷酸是无机物}）。
+    \item \textbf{苏丹III 染液：} a. 染“切片”：显微镜观察细胞内的脂肪，要洗浮色； b. 不用显微镜，直接观察。
+    \item \textbf{核酸：}
+    \begin{itemize}
+        \item 病毒：$\text{1}$（核酸种类）$\text{4}$（五碳糖种类）$\text{4}$（碱基种类）
+        \item 其他：$\text{2}$（核酸种类）$\text{5}$（五碳糖种类）$\text{8}$（碱基种类）
+    \end{itemize}
+    \item $\text{A}$ 腺嘌呤，$\text{T}$ 胸腺嘧啶，$\text{G}$ 鸟嘌呤，$\text{C}$ 胞嘧啶。
+\end{enumerate}
+
+\section{必修二}
+\begin{enumerate}
+    \setcounter{enumi}{0}
+    \item 磷酸不是有机物，磷酸是无机物（$\text{DNA}$ 完全分解生成 $\text{6}$ 种小分子物质，$\text{5}$ 种小分子有机物）。
+    \item \textbf{隐性病}找女患者（父与子），\textbf{显性病}找男患者（母与女）。
+    \item 多基因遗传病
+    \item 显性病往往会连续遗传（向上）。
+    \item 限性遗传不是伴性遗传（一定在性染色体上）。
+    \item 重组型：性状与亲本不同（不是基因型）。
+    \item 细胞核，线粒体，叶绿体都可以转录，根尖细胞无叶绿体。
+    \item 证明分离定律：自交 $3:1$；测交 $1:1$；直接观察（花粉）：$1:1$；单倍体育种。
+    \item 我们学的病毒里面只有 $\text{HIV}$ 会逆转录（$\text{RNA} \to \text{DNA}$）。
+\end{enumerate}
+
+% ----------------- 化学 -----------------
+\chapter{化学}
+化学主要以基础为主，拔高基本没有
+
+\section{物质颜色}
+\begin{itemize}
+    \item 红棕色：$\text{Fe}_2\text{O}_3$
+    \item 红褐色：$\text{Fe}(\text{OH})_3$
+\end{itemize}
+
+\section{必修一}
+\begin{enumerate}
+    \item 定少为 $1$ 的方法写离子方程式只能用于复分解反应（不能用于氧化还原反应）。
+    \item $\text{H}$ 的书写问题：$\text{H}$ 个数 $\le 2$，$\text{H}$ 写左边：如 $\text{H}_2\text{O}$；$\text{H}$ 个数 $\ge 3$，$\text{H}$ 写右边：$\text{CH}_4, \text{NH}_3$。
+    \item 碱性氧化物与酸反应，酸性氧化物与碱反应（虽然这显而易见，但是我还是把它记在了封面上）。
+    \item $6\text{FeO} + \text{O}_2 \xrightarrow{\Delta} 2\text{Fe}_3\text{O}_4$
+    \item 金属和氢氧根反应是 $\text{Al}$ 的特性，其他金属如 $\text{Mg}$ 不和氢氧根反应（$\text{Al}$ 有两性）。
+    \item \textbf{氧化性酸：} 不以 $\text{H}^+$ 体现氧化性，如浓 $\text{H}_2\text{SO}_4$ 主要以正 $6$ 价体现氧化性。
+    \item \textbf{非氧化性酸：} 主要以 $\text{H}^+$ 体现氧化性，如稀 $\text{H}_2\text{SO}_4, \text{HCl}$（生成氢气）。
+    \item 除杂试剂一般都是\textbf{过量的}。
+    \item \textbf{盐与盐反应就是互相交换成分（包括 $\text{HCO}_3^-$）}；\textbf{酸式盐与 $\text{OH}^-$ 反应看量}（不一定交换成分），这是一个非常核心的化学概念，涉及到复分解反应的实质和酸式盐的特殊性（DeepSeek）。
+    \begin{itemize}
+        \item \textbf{盐与盐的反应：}
+        \begin{itemize}
+            \item 通式：$\text{AB} + \text{CD} \to \text{AD} + \text{CB}$。
+            \item 反应条件：生成的新化合物中必须要有\textbf{沉淀、气体或弱电解质}（如水）生成，否则反应就无法发生。
+            \item $\text{HCO}_3^-$ 的角色：在盐与盐的反应中，$\text{HCO}_3^-$ 被当作一个整体的阴离子参与交换。例如：$\text{CaCl}_2 + 2\text{NaHCO}_3 \to \text{Ca}(\text{HCO}_3)_2 + 2\text{NaCl}$（溶液中无明显变化）；$\text{CaCl}_2 + \text{Na}_2\text{CO}_3 \to \text{CaCO}_3\downarrow + 2\text{NaCl}$（有沉淀，反应发生）。
+        \end{itemize}
+        \item \textbf{酸式盐与 $\text{OH}^-$ 的反应：}（以 $\text{NaHCO}_3$ 与 $\text{Ca}(\text{OH})_2$ 为例）
+        \begin{itemize}
+            \item \textbf{实质：} 酸碱中和为主导。$\text{OH}^-$ 会优先与酸式根 $\text{HCO}_3^-$ 中电离出的 $\text{H}^+$ 反应。
+            \item \textbf{OH$^-$ 少量（$\text{Ca}(\text{OH})_2$ 不足）：}
+            \[ \text{Ca}(\text{OH})_2 + 2\text{NaHCO}_3 \to \text{CaCO}_3\downarrow + \text{Na}_2\text{CO}_3 + 2\text{H}_2\text{O} \]
+            \item \textbf{OH$^-$ 过量（$\text{Ca}(\text{OH})_2$ 足量或过量）：}
+            \[ \text{Ca}(\text{OH})_2 + \text{NaHCO}_3 \to \text{CaCO}_3\downarrow + \text{NaOH} + \text{H}_2\text{O} \]
+            \item \textbf{总结：} $\text{OH}^-$ 的用量决定了反应的进程和最终产物。不完全遵循简单的离子交换规则。
+        \end{itemize}
+    \end{enumerate}
+    \item \textbf{不成盐氧化物：} $\text{NO}, \text{NO}_2, \text{CO}$。不能生成对应价态的盐。
+    \item \textbf{特殊氧化物：} $\text{Fe}_3\text{O}_4, \text{Na}_2\text{O}_2, \text{H}_2\text{O}_2, \text{Pb}_3\text{O}_4$（有过氧化物）。
+    \item 强氧化性可杀毒。
+    \item 方法：焰色实验；操作：具体步骤。
+    \item 加试剂 $\text{Al}$ 冒气泡可能有氢离子或者氢氧根。
+    \item $\text{Al}(\text{OH})_3$ \textbf{只和强酸强碱反应不和氨水反应}（溶于强酸强碱）。
+    \item 从质子向电子外层能量逐渐变高，最外层的最容易逃离。
+    \item $\text{F}$ 的非金属性很强但 $\text{HF}$ \textbf{不是强酸}，因为 $\text{F}$ 为负一价，比较酸的强弱是比较非金属对应\textbf{最高价氧化物的水化物}。
+    \item 热的纯碱溶液 ($\text{Na}_2\text{CO}_3$) 可去油污。
+\end{enumerate}
+
+% ----------------- 英语 -----------------
+\chapter{英语}
+\section{Basic Words}
+\section{Basic Phrases}
+\section{Basic Grammar}
+
+% ----------------- 物理 -----------------
+\chapter{物理}
+（本章无内容）
+
+% ----------------- 附章 Manim -----------------
+\chapter*{附章 Manim}
+如果要用图画展现数学函数，那我用的就是 $\text{Manim Community Edition}$（一个 Python 库）并且这一章就是源码章节，首先泰勒多项式那一节的两个函数的静态图像的源代码如下：
+
+\begin{lstlisting}[language=Python, numbers=left, basicstyle=\footnotesize\ttfamily]
+from manim import *
+
+class M(Scene):
+    def construct(self):
+        fun1 = lambda x: np.e**x
+        fun2 = lambda x: 1+x+0.5*x**2+1/6*x**3+1/24*x**4
+        graph1 = FunctionGraph(fun1, color=BLUE)
+        graph2 = FunctionGraph(fun2, color=RED)
+        self.play(Write(NumberPlane()), Write(graph1), Write(graph2))
+\end{lstlisting}
+
+\end{document}
